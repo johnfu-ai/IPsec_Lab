@@ -46,7 +46,21 @@
       "Bash(dpkg -L charon-systemd)",
       "Bash(chmod +x *)",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(sudo *)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(docker compose *)",
+      "Bash(apt list *)",
+      "Bash(docker info *)",
+      "Bash(timeout 3 /usr/sbin/charon-systemd --conf /home/john/IPsec_Lab/run/server-strongswan.conf)",
+      "Bash(timeout 3 /usr/sbin/charon-systemd)",
+      "Bash(pidof systemd *)",
+      "Bash(systemctl is-system-running *)",
+      "Bash(dpkg -L strongswan-libcharon)",
+      "Bash(systemd-run --unit=ipsec-server --scope /usr/sbin/charon-systemd --conf /home/john/IPsec_Lab/run/server-strongswan.conf)",
+      "Bash(systemctl cat *)",
+      "Bash(kill 40839)",
+      "Bash(kill -9 40839)"
     ]
   }
 }
