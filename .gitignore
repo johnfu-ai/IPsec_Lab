@@ -11,6 +11,10 @@ config/*/swanctl/x509ca/
 # Runtime, logs, captures
 run/
 logs/
-captures/
+captures/*
+!captures/learning/
+!captures/learning/**
 *.pcap
+!captures/learning/*.pcap
 *.log
+!captures/learning/*.log

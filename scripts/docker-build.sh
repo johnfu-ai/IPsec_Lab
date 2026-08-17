@@ -159,12 +159,12 @@ echo ""
 echo "=== STEP 6: Initiating IPsec tunnels ==="
 
 echo "--- Transport mode ---"
-docker exec ipsec-client swanctl --socket unix:///ipsec-lab/run/client/charon.vici \
+docker exec ipsec-client swanctl --uri unix:///run/charon.vici \
     --initiate --child esp-transport 2>&1
 sleep 2
 
 echo "--- Tunnel mode ---"
-docker exec ipsec-client swanctl --socket unix:///ipsec-lab/run/client/charon.vici \
+docker exec ipsec-client swanctl --uri unix:///run/charon.vici \
     --initiate --child esp-tunnel 2>&1
 sleep 2
 echo ""
@@ -181,10 +181,10 @@ echo ""
 # ============================================================
 echo "=== STEP 8: SA status ==="
 echo "--- Client ---"
-docker exec ipsec-client swanctl --socket unix:///ipsec-lab/run/client/charon.vici --list-sas 2>&1 || true
+docker exec ipsec-client swanctl --uri unix:///run/charon.vici --list-sas 2>&1 || true
 echo ""
 echo "--- Server ---"
-docker exec ipsec-server swanctl --socket unix:///ipsec-lab/run/server/charon.vici --list-sas 2>&1 || true
+docker exec ipsec-server swanctl --uri unix:///run/charon.vici --list-sas 2>&1 || true
 echo ""
 
 # ============================================================

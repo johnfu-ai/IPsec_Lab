@@ -1,0 +1,161 @@
+Frame 3: Packet, 982 bytes on wire (7856 bits), 982 bytes captured (7856 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Aug 17, 2026 23:23:13.395009000 CST
+    UTC Arrival Time: Aug 17, 2026 15:23:13.395009000 UTC
+    Epoch Arrival Time: 1786980193.395009000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 2.758000 milliseconds]
+    [Time since reference or first frame: 4.383000 milliseconds]
+    Frame Number: 3
+    Frame Length: 982 bytes (7856 bits)
+    Capture Length: 982 bytes (7856 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:udpencap:isakmp]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9), Dst: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77)
+    Destination: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 10.10.0.10, Dst: 10.10.0.20
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 968
+    Identification: 0x23fc (9212)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0xfef7 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 10.10.0.10
+    Destination Address: 10.10.0.20
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 4500, Dst Port: 4500
+    Source Port: 4500
+    Destination Port: 4500
+    Length: 948
+    Checksum: 0x17f7 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 1]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (940 bytes)
+UDP Encapsulation of IPsec Packets
+    Non-ESP Marker
+Internet Security Association and Key Management Protocol
+    Initiator SPI: 0b5e3816cace5b31
+    Responder SPI: aff64ab3dfb2c767
+    Next payload: Encrypted and Authenticated (46)
+    Version: 2.0
+        0010 .... = MjVer: 0x2
+        .... 0000 = MnVer: 0x0
+    Exchange type: IKE_AUTH (35)
+    Flags: 0x08 (Initiator, No higher version, Request)
+        .... 1... = Initiator: Initiator
+        ...0 .... = Version: No higher version
+        ..0. .... = Response: Request
+    Message ID: 0x00000001
+    Length: 936
+    Payload: Encrypted and Authenticated (46)
+        Next payload: Identification - Initiator (35)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 908
+        Initialization Vector: 14242772
+        Encrypted Data
+
+Frame 4: Packet, 854 bytes on wire (6832 bits), 854 bytes captured (6832 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Aug 17, 2026 23:23:13.397524000 CST
+    UTC Arrival Time: Aug 17, 2026 15:23:13.397524000 UTC
+    Epoch Arrival Time: 1786980193.397524000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 2.515000 milliseconds]
+    [Time delta from previous displayed frame: 2.515000 milliseconds]
+    [Time since reference or first frame: 6.898000 milliseconds]
+    Frame Number: 4
+    Frame Length: 854 bytes (6832 bits)
+    Capture Length: 854 bytes (6832 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:udpencap:isakmp]
+    Character encoding: ASCII (0)
+Ethernet II, Src: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77), Dst: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9)
+    Destination: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 10.10.0.20, Dst: 10.10.0.10
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 840
+    Identification: 0x9fc8 (40904)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x83ab [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 10.10.0.20
+    Destination Address: 10.10.0.10
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 4500, Dst Port: 4500
+    Source Port: 4500
+    Destination Port: 4500
+    Length: 820
+    Checksum: 0x1777 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 1]
+    [Stream Packet Number: 2]
+    [Timestamps]
+        [Time since first frame: 2.515000 milliseconds]
+        [Time since previous frame: 2.515000 milliseconds]
+    UDP payload (812 bytes)
+UDP Encapsulation of IPsec Packets
+    Non-ESP Marker
+Internet Security Association and Key Management Protocol
+    Initiator SPI: 0b5e3816cace5b31
+    Responder SPI: aff64ab3dfb2c767
+    Next payload: Encrypted and Authenticated (46)
+    Version: 2.0
+        0010 .... = MjVer: 0x2
+        .... 0000 = MnVer: 0x0
+    Exchange type: IKE_AUTH (35)
+    Flags: 0x20 (Responder, No higher version, Response)
+        .... 0... = Initiator: Responder
+        ...0 .... = Version: No higher version
+        ..1. .... = Response: Response
+    Message ID: 0x00000001
+    Length: 808
+    Payload: Encrypted and Authenticated (46)
+        Next payload: Identification - Responder (36)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 780
+        Initialization Vector: 3c685017
+        Encrypted Data
+

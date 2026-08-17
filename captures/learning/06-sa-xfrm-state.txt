@@ -1,0 +1,93 @@
+===== Client swanctl --list-sas =====
+ipsec-transport: #1, ESTABLISHED, IKEv2, 0b5e3816cace5b31_i* aff64ab3dfb2c767_r
+  local  'C=US, O=IPsec Lab, CN=ipsec-client.lab.local' @ 10.10.0.10[4500]
+  remote 'C=US, O=IPsec Lab, CN=ipsec-server.lab.local' @ 10.10.0.20[4500]
+  AES_CBC-256/HMAC_SHA2_384_192/PRF_HMAC_SHA2_384/ECP_256
+  established 8s ago, rekeying in 3313s
+  esp-transport: #1, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 8s ago, rekeying in 3449s, expires in 3952s
+    in  ce2ea3f8,      0 bytes,     0 packets
+    out cd2c65fa,      0 bytes,     0 packets
+    local  10.10.0.10/32
+    remote 10.10.0.20/32
+  esp-tunnel: #2, reqid 1, INSTALLED, TUNNEL, ESP:AES_GCM_16-256/ECP_256
+    installed 6s ago, rekeying in 3289s, expires in 3954s
+    in  c33c7c08,    420 bytes,     5 packets,     0s ago
+    out c3648e95,    420 bytes,     5 packets,     0s ago
+    local  10.10.0.10/32
+    remote 10.10.0.20/32
+
+===== Server swanctl --list-sas =====
+ipsec-transport: #1, ESTABLISHED, IKEv2, 0b5e3816cace5b31_i aff64ab3dfb2c767_r*
+  local  'C=US, O=IPsec Lab, CN=ipsec-server.lab.local' @ 10.10.0.20[4500]
+  remote 'C=US, O=IPsec Lab, CN=ipsec-client.lab.local' @ 10.10.0.10[4500]
+  AES_CBC-256/HMAC_SHA2_384_192/PRF_HMAC_SHA2_384/ECP_256
+  established 8s ago, rekeying in 3451s
+  esp-transport: #1, reqid 1, INSTALLED, TRANSPORT, ESP:AES_GCM_16-256
+    installed 8s ago, rekeying in 3386s, expires in 3952s
+    in  cd2c65fa,      0 bytes,     0 packets
+    out ce2ea3f8,      0 bytes,     0 packets
+    local  10.10.0.20/32
+    remote 10.10.0.10/32
+  esp-transport: #2, reqid 1, INSTALLED, TUNNEL, ESP:AES_GCM_16-256/ECP_256
+    installed 6s ago, rekeying in 3241s, expires in 3954s
+    in  c3648e95,    420 bytes,     5 packets,     0s ago
+    out c33c7c08,    420 bytes,     5 packets,     0s ago
+    local  10.10.0.20/32
+    remote 10.10.0.10/32
+
+===== Client ip xfrm state =====
+src 10.10.0.10 dst 10.10.0.20
+	proto esp spi 0xc3648e95 reqid 1 mode tunnel
+	replay-window 0 flag af-unspec
+	aead rfc4106(gcm(aes)) 0xfa220a2458fc0c6db0ab62c577404fadf22c6889c3cca82101af2691d9390882276694ff 128
+	lastused 2026-08-17 15:23:21
+	anti-replay context: seq 0x0, oseq 0x5, bitmap 0x00000000
+src 10.10.0.20 dst 10.10.0.10
+	proto esp spi 0xc33c7c08 reqid 1 mode tunnel
+	replay-window 32 flag af-unspec
+	aead rfc4106(gcm(aes)) 0xe697d0b82f41e9ee45ed6306a743065ef065f55cd3e16e1f4b1d8f373f31ce5a38a45e39 128
+	lastused 2026-08-17 15:23:21
+	anti-replay context: seq 0x5, oseq 0x0, bitmap 0x0000001f
+src 10.10.0.10 dst 10.10.0.20
+	proto esp spi 0xcd2c65fa reqid 1 mode transport
+	replay-window 0 
+	aead rfc4106(gcm(aes)) 0xf61431d4d54d6e89660373d80b1e267c815b6505ff14891f05a028b109ee4f023c5f0d07 128
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 10.10.0.10/32 dst 10.10.0.20/32 
+src 10.10.0.20 dst 10.10.0.10
+	proto esp spi 0xce2ea3f8 reqid 1 mode transport
+	replay-window 32 
+	aead rfc4106(gcm(aes)) 0xa768624161284f3ec528a6ffc576d749708596b3df8bed3d2e219a37d320d4c7b288d7a3 128
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+	sel src 10.10.0.20/32 dst 10.10.0.10/32 
+
+===== Client ip xfrm policy =====
+src 10.10.0.10/32 dst 10.10.0.20/32 
+	dir out priority 367231 
+	tmpl src 10.10.0.10 dst 10.10.0.20
+		proto esp spi 0xc3648e95 reqid 1 mode tunnel
+src 10.10.0.20/32 dst 10.10.0.10/32 
+	dir fwd priority 367231 
+	tmpl src 10.10.0.20 dst 10.10.0.10
+		proto esp reqid 1 mode tunnel
+src 10.10.0.20/32 dst 10.10.0.10/32 
+	dir in priority 367231 
+	tmpl src 10.10.0.20 dst 10.10.0.10
+		proto esp reqid 1 mode tunnel
+src ::/0 dst ::/0 
+	socket in priority 0 
+src ::/0 dst ::/0 
+	socket out priority 0 
+src ::/0 dst ::/0 
+	socket in priority 0 
+src ::/0 dst ::/0 
+	socket out priority 0 
+src 0.0.0.0/0 dst 0.0.0.0/0 
+	socket in priority 0 
+src 0.0.0.0/0 dst 0.0.0.0/0 
+	socket out priority 0 
+src 0.0.0.0/0 dst 0.0.0.0/0 
+	socket in priority 0 
+src 0.0.0.0/0 dst 0.0.0.0/0 
+	socket out priority 0 

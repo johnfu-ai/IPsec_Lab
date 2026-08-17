@@ -1,0 +1,14 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:16 bytes:4689
+  eth                                    frames:16 bytes:4689
+    ip                                   frames:16 bytes:4689
+      udp                                frames:6 bytes:3149
+        isakmp                           frames:2 bytes:661
+        udpencap                         frames:4 bytes:2488
+          isakmp                         frames:4 bytes:2488
+      esp                                frames:10 bytes:1540
+===================================================================

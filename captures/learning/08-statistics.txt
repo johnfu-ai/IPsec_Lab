@@ -1,0 +1,8 @@
+===== PACKET COUNTS =====
+Total packets: 16
+IKE packets:   6
+ESP packets:   10
+
+===== UNIQUE ESP SPIs =====
+0xc33c7c08
+0xc3648e95

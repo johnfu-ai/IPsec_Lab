@@ -1,0 +1,376 @@
+Frame 1: Packet, 314 bytes on wire (2512 bits), 314 bytes captured (2512 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Aug 17, 2026 23:23:13.390626000 CST
+    UTC Arrival Time: Aug 17, 2026 15:23:13.390626000 UTC
+    Epoch Arrival Time: 1786980193.390626000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time since reference or first frame: 0.000000000 seconds]
+    Frame Number: 1
+    Frame Length: 314 bytes (2512 bits)
+    Capture Length: 314 bytes (2512 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:isakmp]
+    Character encoding: ASCII (0)
+Ethernet II, Src: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9), Dst: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77)
+    Destination: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 10.10.0.10, Dst: 10.10.0.20
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 300
+    Identification: 0x23fb (9211)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x0195 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 10.10.0.10
+    Destination Address: 10.10.0.20
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 500, Dst Port: 500
+    Source Port: 500
+    Destination Port: 500
+    Length: 280
+    Checksum: 0x155b [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (272 bytes)
+Internet Security Association and Key Management Protocol
+    Initiator SPI: 0b5e3816cace5b31
+    Responder SPI: 0000000000000000
+    Next payload: Security Association (33)
+    Version: 2.0
+        0010 .... = MjVer: 0x2
+        .... 0000 = MnVer: 0x0
+    Exchange type: IKE_SA_INIT (34)
+    Flags: 0x08 (Initiator, No higher version, Request)
+        .... 1... = Initiator: Initiator
+        ...0 .... = Version: No higher version
+        ..0. .... = Response: Request
+    Message ID: 0x00000000
+    Length: 272
+    Payload: Security Association (33)
+        Next payload: Key Exchange (34)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 48
+        Payload: Proposal (2) # 1
+            Next payload: NONE / No Next Payload (0)
+            Reserved: 00
+            Payload length: 44
+            Proposal number: 1
+            Protocol ID: IKE (1)
+            SPI Size: 0
+            Proposal transforms: 4
+            Payload: Transform (3)
+                Next payload: Transform (3)
+                Reserved: 00
+                Payload length: 12
+                Transform Type: Encryption Algorithm (ENCR) (1)
+                Reserved: 00
+                Transform ID (ENCR): ENCR_AES_CBC (12)
+                Transform Attribute (t=14,l=2): Key Length: 256
+                    1... .... .... .... = Format: Type/Value (TV)
+                    Type: Key Length (14)
+                    Value: 0100
+                    Key Length: 256
+            Payload: Transform (3)
+                Next payload: Transform (3)
+                Reserved: 00
+                Payload length: 8
+                Transform Type: Integrity Algorithm (INTEG) (3)
+                Reserved: 00
+                Transform ID (INTEG): AUTH_HMAC_SHA2_384_192 (13)
+            Payload: Transform (3)
+                Next payload: Transform (3)
+                Reserved: 00
+                Payload length: 8
+                Transform Type: Pseudo-random Function (PRF) (2)
+                Reserved: 00
+                Transform ID (PRF): PRF_HMAC_SHA2_384 (6)
+            Payload: Transform (3)
+                Next payload: NONE / No Next Payload (0)
+                Reserved: 00
+                Payload length: 8
+                Transform Type: Diffie-Hellman Group (D-H) (4)
+                Reserved: 00
+                Transform ID (D-H): 256-bit random ECP group (19)
+    Payload: Key Exchange (34)
+        Next payload: Nonce (40)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 72
+        DH Group #: 256-bit random ECP group (19)
+        Reserved: 0000
+        Key Exchange Data: fd35c5be9d359ee57db99a70208a6d4d544f43eeaacdcebed5ed514e9071cde1dc9db6fca72e957b2e0bd8e791ab4e52c24658103e4b0ee62f170b6cf67b791c
+    Payload: Nonce (40)
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 36
+        Nonce DATA: 3979a48561f16dc17518d4b3cf82d2e05395007b57b2a2681bac8e48a00a5cf4
+    Payload: Notify (41) - NAT_DETECTION_SOURCE_IP
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 28
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: NAT_DETECTION_SOURCE_IP (16388)
+        Notification DATA: 1772092f11a5d755a08dc9b0650d76468a0f179c
+    Payload: Notify (41) - NAT_DETECTION_DESTINATION_IP
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 28
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: NAT_DETECTION_DESTINATION_IP (16389)
+        Notification DATA: b65cf57619720d16e1d741c1b5e937f199b84df0
+    Payload: Notify (41) - IKEV2_FRAGMENTATION_SUPPORTED
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 8
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: IKEV2_FRAGMENTATION_SUPPORTED (16430)
+        Notification DATA: <MISSING>
+    Payload: Notify (41) - SIGNATURE_HASH_ALGORITHMS
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 16
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: SIGNATURE_HASH_ALGORITHMS (16431)
+        Notification DATA: 0002000300040005
+        Supported Signature Hash Algorithm: SHA2-256 (2)
+        Supported Signature Hash Algorithm: SHA2-384 (3)
+        Supported Signature Hash Algorithm: SHA2-512 (4)
+        Supported Signature Hash Algorithm: Identity (5)
+    Payload: Notify (41) - REDIRECT_SUPPORTED
+        Next payload: NONE / No Next Payload (0)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 8
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: REDIRECT_SUPPORTED (16406)
+        Notification DATA: <MISSING>
+
+Frame 2: Packet, 347 bytes on wire (2776 bits), 347 bytes captured (2776 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Aug 17, 2026 23:23:13.392251000 CST
+    UTC Arrival Time: Aug 17, 2026 15:23:13.392251000 UTC
+    Epoch Arrival Time: 1786980193.392251000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 1.625000 milliseconds]
+    [Time delta from previous displayed frame: 1.625000 milliseconds]
+    [Time since reference or first frame: 1.625000 milliseconds]
+    Frame Number: 2
+    Frame Length: 347 bytes (2776 bits)
+    Capture Length: 347 bytes (2776 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:isakmp]
+    Character encoding: ASCII (0)
+Ethernet II, Src: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77), Dst: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9)
+    Destination: 8a:1d:30:3b:05:b9 (8a:1d:30:3b:05:b9)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: f6:0f:b3:99:3a:77 (f6:0f:b3:99:3a:77)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+Internet Protocol Version 4, Src: 10.10.0.20, Dst: 10.10.0.10
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 333
+    Identification: 0x9fc7 (40903)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: UDP (17)
+    Header Checksum: 0x85a7 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 10.10.0.20
+    Destination Address: 10.10.0.10
+    [Stream index: 0]
+User Datagram Protocol, Src Port: 500, Dst Port: 500
+    Source Port: 500
+    Destination Port: 500
+    Length: 313
+    Checksum: 0x157c [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 0]
+    [Stream Packet Number: 2]
+    [Timestamps]
+        [Time since first frame: 1.625000 milliseconds]
+        [Time since previous frame: 1.625000 milliseconds]
+    UDP payload (305 bytes)
+Internet Security Association and Key Management Protocol
+    Initiator SPI: 0b5e3816cace5b31
+    Responder SPI: aff64ab3dfb2c767
+    Next payload: Security Association (33)
+    Version: 2.0
+        0010 .... = MjVer: 0x2
+        .... 0000 = MnVer: 0x0
+    Exchange type: IKE_SA_INIT (34)
+    Flags: 0x20 (Responder, No higher version, Response)
+        .... 0... = Initiator: Responder
+        ...0 .... = Version: No higher version
+        ..1. .... = Response: Response
+    Message ID: 0x00000000
+    Length: 305
+    Payload: Security Association (33)
+        Next payload: Key Exchange (34)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 48
+        Payload: Proposal (2) # 1
+            Next payload: NONE / No Next Payload (0)
+            Reserved: 00
+            Payload length: 44
+            Proposal number: 1
+            Protocol ID: IKE (1)
+            SPI Size: 0
+            Proposal transforms: 4
+            Payload: Transform (3)
+                Next payload: Transform (3)
+                Reserved: 00
+                Payload length: 12
+                Transform Type: Encryption Algorithm (ENCR) (1)
+                Reserved: 00
+                Transform ID (ENCR): ENCR_AES_CBC (12)
+                Transform Attribute (t=14,l=2): Key Length: 256
+                    1... .... .... .... = Format: Type/Value (TV)
+                    Type: Key Length (14)
+                    Value: 0100
+                    Key Length: 256
+            Payload: Transform (3)
+                Next payload: Transform (3)
+                Reserved: 00
+                Payload length: 8
+                Transform Type: Integrity Algorithm (INTEG) (3)
+                Reserved: 00
+                Transform ID (INTEG): AUTH_HMAC_SHA2_384_192 (13)
+            Payload: Transform (3)
+                Next payload: Transform (3)
+                Reserved: 00
+                Payload length: 8
+                Transform Type: Pseudo-random Function (PRF) (2)
+                Reserved: 00
+                Transform ID (PRF): PRF_HMAC_SHA2_384 (6)
+            Payload: Transform (3)
+                Next payload: NONE / No Next Payload (0)
+                Reserved: 00
+                Payload length: 8
+                Transform Type: Diffie-Hellman Group (D-H) (4)
+                Reserved: 00
+                Transform ID (D-H): 256-bit random ECP group (19)
+    Payload: Key Exchange (34)
+        Next payload: Nonce (40)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 72
+        DH Group #: 256-bit random ECP group (19)
+        Reserved: 0000
+        Key Exchange Data: 8b096f2a92e2265552fb9ffd4a0883280910d564554a3e38992a4adb41addd818adbf668e9f89ee838ea2d5b07ee8f275081ce980757b4fea210399a8cf2e7b1
+    Payload: Nonce (40)
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 36
+        Nonce DATA: 2dd280ab2e86112d0362d2cd1489327e86c9200826cf47807808d642bb7dcb0e
+    Payload: Notify (41) - NAT_DETECTION_SOURCE_IP
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 28
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: NAT_DETECTION_SOURCE_IP (16388)
+        Notification DATA: b883c086ecadd3d19ddb21aeb7aa6301e1a35056
+    Payload: Notify (41) - NAT_DETECTION_DESTINATION_IP
+        Next payload: Certificate Request (38)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 28
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: NAT_DETECTION_DESTINATION_IP (16389)
+        Notification DATA: 3543451948194da232560b4610059959166b9ee2
+    Payload: Certificate Request (38)
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 25
+        Certificate Type: X.509 Certificate - Signature (4)
+        Certificate Authority Data: 9042c4bcc211f1b6fcd03ef5f421f960f768ea79
+    Payload: Notify (41) - IKEV2_FRAGMENTATION_SUPPORTED
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 8
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: IKEV2_FRAGMENTATION_SUPPORTED (16430)
+        Notification DATA: <MISSING>
+    Payload: Notify (41) - SIGNATURE_HASH_ALGORITHMS
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 16
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: SIGNATURE_HASH_ALGORITHMS (16431)
+        Notification DATA: 0002000300040005
+        Supported Signature Hash Algorithm: SHA2-256 (2)
+        Supported Signature Hash Algorithm: SHA2-384 (3)
+        Supported Signature Hash Algorithm: SHA2-512 (4)
+        Supported Signature Hash Algorithm: Identity (5)
+    Payload: Notify (41) - CHILDLESS_IKEV2_SUPPORTED
+        Next payload: Notify (41)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 8
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: CHILDLESS_IKEV2_SUPPORTED (16418)
+        Notification DATA: <MISSING>
+    Payload: Notify (41) - MULTIPLE_AUTH_SUPPORTED
+        Next payload: NONE / No Next Payload (0)
+        0... .... = Critical Bit: Not critical
+        .000 0000 = Reserved: 0x00
+        Payload length: 8
+        Protocol ID: RESERVED (0)
+        SPI Size: 0
+        Notify Message Type: MULTIPLE_AUTH_SUPPORTED (16404)
+        Notification DATA: <MISSING>
+
