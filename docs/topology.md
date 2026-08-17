@@ -5,19 +5,18 @@
 ```
   +------------------+       +------------------+       +------------------+
   |  ipsec-client    |       |  ipsec-server    |       |  ipsec-capture   |
-  |  namespace       |       |  namespace       |       |  namespace       |
+  |  container       |       |  container       |       |  container       |
   |                  |       |                  |       |                  |
-  |  veth-c1         |       |  veth-s1         |       |  veth-m1         |
+  |  eth0            |       |  eth0            |       |  eth0            |
   |  10.10.0.10/24   |       |  10.10.0.20/24   |       |  10.10.0.30/24   |
   +--------+---------+       +--------+---------+       +--------+---------+
-           |                          |                          |
-      veth-c0                    veth-s0                    veth-m0
            |                          |                          |
            +----------+---------------+--------------------------+
                       |
               +-------+--------+
-              |  br-ipsec      |
-              |  (bridge)      |
+              |  ipsec-net     |
+              |  (Docker bridge|
+              |   network)     |
               |  10.10.0.1/24  |
               +----------------+
 
@@ -25,32 +24,25 @@
   1. Client initiates IKE_SA to 10.10.0.20 (server) on UDP 500
   2. IKE negotiation establishes IPsec SA (ESP)
   3. ESP-encrypted data flows between client <-> server
-  4. Capture node sees all frames on the bridge (promiscuous mode)
+  4. Capture container sees all frames on the shared bridge
 ```
 
 ## IP Addressing
 
-| Node | Namespace | Interface | IP Address | Role |
+| Node | Container | Interface | IP Address | Role |
 |---|---|---|---|---|
-| Bridge | (host) | br-ipsec | 10.10.0.1/24 | Layer 2 forwarding |
-| Client | ipsec-client | veth-c1 | 10.10.0.10/24 | IKE initiator |
-| Server | ipsec-server | veth-s1 | 10.10.0.20/24 | IKE responder |
-| Capture | ipsec-capture | veth-m1 | 10.10.0.30/24 | Passive monitor |
+| Gateway | Docker bridge | ipsec-net | 10.10.0.1/24 | Layer 2 forwarding |
+| Client | ipsec-client | eth0 | 10.10.0.10/24 | IKE initiator |
+| Server | ipsec-server | eth0 | 10.10.0.20/24 | IKE responder |
+| Capture | ipsec-capture | eth0 | 10.10.0.30/24 | Passive monitor |
 
-## Veth Pair Mappings
+## Container Capabilities
 
-| Host-side | Namespace-side | Namespace | Bridge port |
+| Container | Capabilities | Privileged | Reason |
 |---|---|---|---|
-| veth-c0 | veth-c1 | ipsec-client | yes |
-| veth-s0 | veth-s1 | ipsec-server | yes |
-| veth-m0 | veth-m1 | ipsec-capture | yes |
-
-## Routing
-
-Each namespace has a default route via the bridge gateway:
-```
-default via 10.10.0.1 dev veth-XX
-```
+| ipsec-client | NET_ADMIN, SYS_MODULE | yes | XFRM state/policy management |
+| ipsec-server | NET_ADMIN, SYS_MODULE | yes | XFRM state/policy management |
+| ipsec-capture | NET_ADMIN, NET_RAW | yes | Packet capture (tcpdump) |
 
 ## Traffic Selectors
 
@@ -61,4 +53,10 @@ default via 10.10.0.1 dev veth-XX
 
 ## Capture
 
-The capture namespace interface `veth-m1` operates in promiscuous mode. Since all three veth pairs are bridge ports, the capture node sees every frame between client and server — including IKE (UDP 500/4500) and ESP (IP protocol 50).
+The capture container runs tcpdump on its eth0 interface. Since all three containers are on the same Docker bridge network, the capture container can see broadcast/multicast traffic. For full unicast visibility, Docker's bridge operates like a switch — the capture container will see traffic addressed to it plus broadcast traffic. To see all IKE/ESP traffic between client and server, we may need to use `tc` mirroring or run capture on the Docker bridge host interface.
+
+**Alternative**: If capture misses some unicast frames, run tcpdump on the host against the Docker bridge interface:
+```bash
+sudo tcpdump -i br-<bridge-id> -w captures/full-session.pcap "udp port 500 or udp port 4500 or proto 50"
+```
+Find the bridge interface with: `docker network inspect ipsec-net | grep Bridge`

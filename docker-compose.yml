@@ -1,0 +1,62 @@
+services:
+  ipsec-server:
+    build: .
+    container_name: ipsec-server
+    hostname: ipsec-server
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    privileged: true
+    networks:
+      ipsec-net:
+        ipv4_address: 10.10.0.20
+    volumes:
+      - ./config/server/strongswan.conf:/ipsec-lab/config/server/strongswan.conf
+      - ./config/server/strongswan.d:/ipsec-lab/config/server/strongswan.d
+      - ./config/server/swanctl:/ipsec-lab/config/server/swanctl
+      - ./pki:/ipsec-lab/pki
+      - ./logs:/ipsec-lab/logs
+      - ./captures:/ipsec-lab/captures
+      - /lib/modules:/lib/modules:ro
+    environment:
+      - ROLE=server
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.rp_filter=0
+      - net.ipv4.conf.default.rp_filter=0
+
+  ipsec-client:
+    build: .
+    container_name: ipsec-client
+    hostname: ipsec-client
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    privileged: true
+    networks:
+      ipsec-net:
+        ipv4_address: 10.10.0.10
+    volumes:
+      - ./config/client/strongswan.conf:/ipsec-lab/config/client/strongswan.conf
+      - ./config/client/strongswan.d:/ipsec-lab/config/client/strongswan.d
+      - ./config/client/swanctl:/ipsec-lab/config/client/swanctl
+      - ./pki:/ipsec-lab/pki
+      - ./logs:/ipsec-lab/logs
+      - ./captures:/ipsec-lab/captures
+      - /lib/modules:/lib/modules:ro
+    environment:
+      - ROLE=client
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.rp_filter=0
+      - net.ipv4.conf.default.rp_filter=0
+    depends_on:
+      - ipsec-server
+
+networks:
+  ipsec-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+          gateway: 10.10.0.1

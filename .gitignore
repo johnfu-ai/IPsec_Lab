@@ -1,0 +1,16 @@
+# Generated PKI (sudo scripts/pki-setup.sh)
+pki/
+*.key
+*.csr
+
+# Installed certs/keys copied into swanctl
+config/*/swanctl/private/
+config/*/swanctl/x509/
+config/*/swanctl/x509ca/
+
+# Runtime, logs, captures
+run/
+logs/
+captures/
+*.pcap
+*.log
