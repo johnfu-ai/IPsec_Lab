@@ -1,0 +1,14 @@
+# Honkit reads .bookignore (not book.json "ignore").
+# Keep the published book to chapters + captures; repo machinery stays out.
+
+# Superseded pre-book docs (namespace-era material)
+docs/
+
+# Repo machinery not part of the reading experience
+scripts/
+config/
+Dockerfile
+docker-compose.yml
+CLAUDE.md
+.claude/
+package-lock.json

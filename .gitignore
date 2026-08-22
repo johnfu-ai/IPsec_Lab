@@ -11,6 +11,10 @@ config/*/swanctl/x509ca/
 # Runtime, logs, captures
 run/
 logs/
+
+# GitBook (Honkit) build artifacts
+node_modules/
+_book/
 captures/*
 !captures/learning/
 !captures/learning/**

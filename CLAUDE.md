@@ -59,3 +59,12 @@ docker compose down              # Clean up containers
 - CA: `CN=IPsec Lab Root CA`
 - Server: `CN=ipsec-server.lab.local`, SAN `ip:10.10.0.20`, flag `serverAuth`
 - Client: `CN=ipsec-client.lab.local`, SAN `ip:10.10.0.10`, flag `clientAuth`
+
+## Book Layout (GitBook / Honkit)
+
+This repo is also a GitBook (same family as `MACsec_Lab`): published title **IPsec 学习指南**. `SUMMARY.md` at the root is the single source of truth — chapter dirs `NN_topic/` each hold `README.md` (chapter opener), `N.M_slug.md` sections, and `summary.md` (chapter recap). `make book` / `make serve` run Honkit (`npm install` first; Node 18+).
+
+- Honkit reads `.bookignore` (NOT the `ignore` key in `book.json`) — keep `docs/`, `scripts/`, `config/`, `CLAUDE.md` out of the published site; `captures/learning/` stays in (the book links to it).
+- `gitbook-plugin-mermaid-2` needs `scripts/patch-mermaid-plugin.js` (npm `postinstall`) to work under Honkit 6. After a fresh `npm install`, verify the patch ran; verify rendering headlessly with `chromium --headless --dump-dom` and check for `data-processed="true"` (note: pages are `NN_topic/index.html`, not `README.html`).
+- When adding a chapter/section: update `SUMMARY.md` first, then create files to match it exactly (titles verbatim).
+- Style contract: Chinese prose, sections open with `## N.M`, mermaid only graph/flowchart/sequenceDiagram (gantt also used) with **English node labels and message text**, figure captions `图 X-N：`, chapter `summary.md` ends with the Issue/PR footer linking to `https://github.com/johnfu-ai/IPsec_Lab/issues` and `/pulls`.

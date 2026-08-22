@@ -1,0 +1,15 @@
+{
+    "title": "IPsec 学习指南",
+    "description": "IPsec 学习指南 - IKEv2 / ESP 知识库与可验证实验室",
+    "author": "johnfu-ai",
+    "language": "zh-hans",
+    "plugins": ["mermaid-2"],
+    "ignore": [
+        "/.git",
+        "/node_modules",
+        "/_book",
+        "/pki",
+        "/run",
+        "/logs"
+    ]
+}
