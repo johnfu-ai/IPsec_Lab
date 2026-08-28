@@ -47,7 +47,7 @@ Docker bridge: ipsec-net (10.10.0.0/24, gw 10.10.0.1)
 - 仅教育用途；演示密钥与证书不用于任何真实网络
 - 不含高可用、动态路由、EAP、MOBIKE 等扩展（正文标注了对应章节）
 - WSL2 环境下未测 `modprobe esp` 之外的卸载特性；数据面为内核 XFRM 标准路径
-- `ipsec-capture` 独立抓包容器不在当前 compose 中——抓包在 client eth0 完成（IKE 端点能看到双向）
+- 没有独立抓包容器——抓包在 client 的 eth0 完成（IKE 端点天然能看到双向流量）
 
 ## 丛书规格对照
 

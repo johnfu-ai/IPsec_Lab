@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_DIR="/home/john/IPsec_Lab"
-PKI_CMD="/usr/bin/pki"
-PKI_DIR="${LAB_DIR}/pki"
+LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Use docker compose or docker-compose depending on what's available
 if docker compose version &>/dev/null 2>&1; then
@@ -12,10 +10,7 @@ elif docker-compose version &>/dev/null 2>&1; then
     DOCKER_COMPOSE="docker-compose"
 else
     echo "ERROR: Neither 'docker compose' nor 'docker-compose' found."
-    echo "Install with: sudo apt install docker-compose"
-    echo ""
-    echo "Alternatively, use the namespace-based lab (no Docker needed):"
-    echo "  sudo scripts/run-full-lab.sh"
+    echo "Install Docker with: sudo scripts/install-docker.sh"
     exit 1
 fi
 
@@ -25,53 +20,10 @@ echo "============================================"
 echo ""
 
 # ============================================================
-# STEP 1: Generate PKI
+# STEP 1: Generate PKI (shared with `make pki`)
 # ============================================================
 echo "=== STEP 1: Generating PKI ==="
-
-mkdir -p "${PKI_DIR}"/{ca,client,server}
-
-${PKI_CMD} --gen --type ecdsa --size 256 --outform pem \
-    > "${PKI_DIR}/ca/ca.key" 2>/dev/null
-${PKI_CMD} --self --in "${PKI_DIR}/ca/ca.key" --type ecdsa \
-    --dn "C=US, O=IPsec Lab, CN=IPsec Lab Root CA" \
-    --ca --lifetime 3650 --outform pem > "${PKI_DIR}/ca/ca.pem"
-echo "  CA key + cert"
-
-${PKI_CMD} --gen --type ecdsa --size 256 --outform pem \
-    > "${PKI_DIR}/server/server.key" 2>/dev/null
-${PKI_CMD} --req --in "${PKI_DIR}/server/server.key" --type ecdsa \
-    --dn "C=US, O=IPsec Lab, CN=ipsec-server.lab.local" \
-    --san "ip:10.10.0.20" --outform pem > "${PKI_DIR}/server/server.csr" 2>/dev/null
-${PKI_CMD} --issue --in "${PKI_DIR}/server/server.csr" --type pkcs10 \
-    --cacert "${PKI_DIR}/ca/ca.pem" --cakey "${PKI_DIR}/ca/ca.key" \
-    --flag serverAuth --san "ip:10.10.0.20" --lifetime 730 \
-    --outform pem > "${PKI_DIR}/server/server.pem"
-echo "  Server key + cert"
-
-${PKI_CMD} --gen --type ecdsa --size 256 --outform pem \
-    > "${PKI_DIR}/client/client.key" 2>/dev/null
-${PKI_CMD} --req --in "${PKI_DIR}/client/client.key" --type ecdsa \
-    --dn "C=US, O=IPsec Lab, CN=ipsec-client.lab.local" \
-    --san "ip:10.10.0.10" --outform pem > "${PKI_DIR}/client/client.csr" 2>/dev/null
-${PKI_CMD} --issue --in "${PKI_DIR}/client/client.csr" --type pkcs10 \
-    --cacert "${PKI_DIR}/ca/ca.pem" --cakey "${PKI_DIR}/ca/ca.key" \
-    --flag clientAuth --san "ip:10.10.0.10" --lifetime 730 \
-    --outform pem > "${PKI_DIR}/client/client.pem"
-echo "  Client key + cert"
-
-# Install certs
-cp "${PKI_DIR}/ca/ca.pem" "${LAB_DIR}/config/server/swanctl/x509ca/ca.pem"
-cp "${PKI_DIR}/server/server.pem" "${LAB_DIR}/config/server/swanctl/x509/server.pem"
-cp "${PKI_DIR}/server/server.key" "${LAB_DIR}/config/server/swanctl/private/server.key"
-chmod 600 "${LAB_DIR}/config/server/swanctl/private/server.key"
-
-cp "${PKI_DIR}/ca/ca.pem" "${LAB_DIR}/config/client/swanctl/x509ca/ca.pem"
-cp "${PKI_DIR}/client/client.pem" "${LAB_DIR}/config/client/swanctl/x509/client.pem"
-cp "${PKI_DIR}/client/client.key" "${LAB_DIR}/config/client/swanctl/private/client.key"
-chmod 600 "${LAB_DIR}/config/client/swanctl/private/client.key"
-
-echo "  Certificates installed"
+sudo "${LAB_DIR}/scripts/pki-setup.sh"
 echo ""
 
 # ============================================================

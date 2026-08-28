@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_DIR="/home/john/IPsec_Lab"
+LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PKI_DIR="${LAB_DIR}/pki"
 PKI_CMD="/usr/bin/pki"
+
+mkdir -p "${PKI_DIR}"/{ca,client,server}
 
 # DN components
 CA_DN="C=US, O=IPsec Lab, CN=IPsec Lab Root CA"
@@ -101,4 +103,4 @@ echo "  Server: x509ca/ca.pem, x509/server.pem, private/server.key"
 echo "  Client: x509ca/ca.pem, x509/client.pem, private/client.key"
 echo ""
 echo "=== PKI setup complete ==="
-echo "Next: sudo scripts/start-ipsec.sh"
+echo "Next: make generate  (rerun the lab + rebuild captures/learning/)"

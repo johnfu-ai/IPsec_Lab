@@ -152,9 +152,8 @@ Read with:
   tshark -r full-session.pcap
   tshark -r full-session.pcap -Y "ikev2.exch_type == 34" -V
 
-Bilingual walkthrough:
-  docs/learning/ike-esp-messages.zh.md
-  docs/learning/ike-esp-messages.en.md
+Frame-by-frame walkthrough: book section 5.6
+  05_wire_format/5.6_session_panorama.md
 EOF
 
 echo ""
